@@ -43,7 +43,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
 
 export default function ModalComp() {
   const {state, dispatch} = useGlobalContext();
-  const [buttonToggle, setButtonToggle] = useState<boolean>(false)
+
 
   const list = [
     {
@@ -106,7 +106,7 @@ export default function ModalComp() {
   const [calendarMonth, setCalendarMonth] = useState<number>(today.getMonth());
   const [calendarYear, setCalendarYear] = useState<number>(today.getFullYear());
 
-  const startOfMonth = (y: number, m: number) => new Date(y, m, 1);
+
   const daysInMonth = (y: number, m: number) => new Date(y, m + 1, 0).getDate();
 
   const prevMonth = () => {
@@ -128,14 +128,14 @@ export default function ModalComp() {
     if (calendarOpenFor === "end") setEndDate(d);
   };
 
-  const formatDate = (d: Date | null) => (d ? d.toLocaleDateString() : "");
+
 const [titleData, setTitleData] = useState<string|null>(null)
   
-  // derive comparable strings for dates (the same format used when dispatching)
+ 
   const startDateStr = startDate ? startDate.toLocaleDateString() : null;
   const endDateStr = endDate ? endDate.toLocaleDateString() : null;
 
-  // helper to compare arrays regardless of order
+ 
   const arraysEqual = (a?: string[] | null, b?: string[] | null) => {
     if (!a && !b) return true;
     if (!a || !b) return false;
@@ -146,11 +146,10 @@ const [titleData, setTitleData] = useState<string|null>(null)
     return true;
   };
 
-  // determine if local filter state differs from global dataState
   const isChanged = useMemo(() => {
     const global = state?.dataState ?? null;
     if (!global) {
-      // if global has no data but local has any non-default selection, treat as changed
+      
       const localHasChanges =
         !!titleData ||
         !!startDateStr ||
@@ -412,7 +411,7 @@ const [titleData, setTitleData] = useState<string|null>(null)
               <button
                 className="border border-gray-200 flex-1 justify-center items-center flex rounded-full py-2 cursor-pointer"
                 onClick={() => {
-                 
+                 dispatch({ type: "OPEN", payload: false });
                   dispatch({ type: "DATA_STATE", payload: null });
                   setSelectedTxns([...txnOptions]);
                   setSelectedTxnsII([...txnOptionsII]);

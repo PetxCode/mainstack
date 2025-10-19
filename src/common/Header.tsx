@@ -102,7 +102,7 @@ export const ToggleMenuAppComponent:React.FC = () => {
             key={item?.id}
             onClick={() => {
               dispatch({ type: "TOGGLE_APP", payload: false });
-              dispatch({ type: "OPEN", payload: true });
+              // dispatch({ type: "OPEN", payload: true });
             }}
           >
             <div className="text-gray-500 border border-gray-100 flex items-center justify-center w-[40px] h-[40px] rounded-xl ">

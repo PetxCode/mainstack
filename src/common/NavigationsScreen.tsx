@@ -80,8 +80,8 @@ export const Navigations: React.FC<iPropsNav> = ({ state, dispatch }) => {
             : "text-gray-500 flex font-medium cursor-pointer items-center justify-center gap-1 px-4 py-2 hover:bg-gray-200 rounded-full transition-all duration-300"
         } `}
         onClick={() => {
-          dispatch({ type: "TOGGLE_APP", payload: true });
-          dispatch({ type: "TOGGLE", payload: false });
+          dispatch({ type: "TOGGLE_APP", payload: !state?.isToggleApp });
+          // dispatch({ type: "TOGGLE", payload: !state?.isToggle });
         }}
       >
         <div>

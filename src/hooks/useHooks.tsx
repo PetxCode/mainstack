@@ -1,6 +1,6 @@
 import useSWR from "swr";
 import { getTransactions, getUser, getWallet, URL, } from "../api/api";
-import type { PaymentListProps, TransactionListProps, User } from "../interfaces";
+import type { TransactionListProps, User } from "../interfaces";
 
 
 export const useGetData = () => {

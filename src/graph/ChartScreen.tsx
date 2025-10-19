@@ -1,6 +1,6 @@
 "use client";
 
-import { TrendingUp } from "lucide-react";
+import React from 'react'
 import { CartesianGrid, Line, LineChart, XAxis } from "recharts";
 
 import {
@@ -20,18 +20,30 @@ import moment from "moment";
 
 export const description = "A curved line chart";
 
-export const ChartLineComponent: React.FC<{ userTransactions?: UserTransactionData[] }> = ({
-  userTransactions,
-}) => {
-  const data = userTransactions?.map((el: UserTransactionData) => {
-    return { date: moment(el.date).format("MMM DD, YYYY"), amount: el.amount };
-  });
+export const ChartLineComponent: React.FC<{ userTransactions?: UserTransactionData[] }> = ({ userTransactions, }) => {
+  const data = React.useMemo(() => {
+    if (Array.isArray(userTransactions) && userTransactions.length > 0) {
+      return userTransactions.map((el: UserTransactionData) => ({
+        date: moment(el.date).format("MMM DD, YYYY"),
+        amount: typeof el.amount === 'number' ? el.amount : 0,
+      }));
+    }
+    
+    return [
+      {
+        date: moment().format("MMM DD, YYYY"),
+        amount: 0,
+      },
+    ];
+  }, [userTransactions]);
+
+
 
 
   const chartConfig = {
     desktop: {
       label: "Amount",
-      color: "#FF5403", // Direct color value instead of CSS variable
+      color: "#FF5403", 
     },
   } satisfies ChartConfig;
 

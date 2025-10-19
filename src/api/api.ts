@@ -1,5 +1,5 @@
 import axios from "axios"
-import type { PaymentListProps, TransactionListProps, User } from "../interfaces";
+import type {TransactionListProps, User } from "../interfaces";
 
 
 export const URL = "https://fe-task-api.mainstack.io";

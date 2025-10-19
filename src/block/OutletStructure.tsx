@@ -62,6 +62,7 @@ title: "Media Kit"
               ))}
             </div>
           </div>
+          
           <div className="w-[85%]">
             <Outlet />
           </div>

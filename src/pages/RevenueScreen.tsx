@@ -146,7 +146,7 @@ const RevenueScreen:React.FC = () => {
           </div>
 
           <div>
-            <ChartLineComponent userTransactions={userTransactions?.data} />
+            <ChartLineComponent userTransactions={filteredTransactions} />
           </div>
         </div>
         <div>
@@ -168,7 +168,7 @@ const RevenueScreen:React.FC = () => {
         <div className="flex items-center gap-2">
           <ModalComp />
           <Button
-          name="filter_button"
+            name="filter_button"
             numb={
               filteredTransactions.length > 0
                 ? filteredTransactions.length
@@ -178,12 +178,13 @@ const RevenueScreen:React.FC = () => {
             title={"Filter"}
             onClick={() => {
               dispatch({ type: "OPEN", payload: true });
-            
             }}
           />
           <Button
-          name="export_button"
-          icon={<BsDownload size={12} />} title={"Export List"} />
+            name="export_button"
+            icon={<BsDownload size={12} />}
+            title={"Export List"}
+          />
         </div>
       </main>
 
@@ -236,33 +237,34 @@ const RevenueScreen:React.FC = () => {
         ))}
       </main>
 
-      {filteredTransactions?.length === 0 && (<main className="w-full min-h-[200px] flex flex-col items-center justify-start">
-        <div>
-          <div className="flex mb-3">
-            <div className="bg-[#EFF1F6] text-[16px] mt-8 text-black px-2 py-2 rounded-lg">
-              <MdReceiptLong size={25} />
+      {filteredTransactions?.length === 0 && (
+        <main className="w-full min-h-[200px] flex flex-col items-center justify-start">
+          <div>
+            <div className="flex mb-3">
+              <div className="bg-[#EFF1F6] text-[16px] mt-8 text-black px-2 py-2 rounded-lg">
+                <MdReceiptLong size={25} />
+              </div>
             </div>
+            <p className="text-[28px] font-extrabold">
+              No matching transaction found
+              <br /> for the selected filter
+            </p>
+            <p className="text-[#56616B] mt-3">
+              Change yout filters to see more results, or add a new <br />{" "}
+              product
+            </p>
+
+            <button
+              className="bg-[#EFF1F6] text-[16px] mt-8 text-black px-4 py-2 rounded-full cursor-pointer"
+              onClick={() => {
+                dispatch({ type: "DATA_STATE", payload: null });
+              }}
+            >
+              Clear Filter
+            </button>
           </div>
-          <p className="text-[28px] font-extrabold">
-            No matching transaction found
-            <br /> for the selected filter
-          </p>
-          <p className="text-[#56616B] mt-3">
-            Change yout filters to see more results, or add a new <br /> product
-          </p>
-
-          <button
-            className="bg-[#EFF1F6] text-[16px] mt-8 text-black px-4 py-2 rounded-full cursor-pointer"
-            onClick={() => {
-              dispatch({ type: "DATA_STATE", payload: null });
-            }}
-          >
-            Clear Filter
-          </button>
-        </div>
-      </main>)}
-
-      
+        </main>
+      )}
     </main>
   );
 }

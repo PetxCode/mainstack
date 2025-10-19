@@ -1,8 +1,8 @@
 import { IoIosMenu, IoIosNotificationsOutline } from "react-icons/io";
-import { MdOutlineSpeakerNotes } from "react-icons/md";
 import React from "react";
 import { useGlobalContext } from "../global/GlobalState";
 import type { iProps } from "../interfaces";
+import { BiCommentDetail } from "react-icons/bi";
 
 
 export const MenuSide: React.FC<iProps> = ({user, isLoading}) => {
@@ -15,7 +15,7 @@ export const MenuSide: React.FC<iProps> = ({user, isLoading}) => {
   return (
     <div className="flex gap-5 items-center">
       <IoIosNotificationsOutline size={24} />
-      <MdOutlineSpeakerNotes size={24} />
+      <BiCommentDetail size={24} />
 
       <div
         className="bg-[#EFF1F6] rounded-full flex items-center gap-2 h-[40px] text-gray-700 p-1 cursor-pointer"
