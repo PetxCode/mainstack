@@ -1,6 +1,7 @@
 import { BsChevronDown, BsPerson } from "react-icons/bs";
 import { GoHome } from "react-icons/go";
-import { MdAddToPhotos, MdOutlineAnalytics } from "react-icons/md";
+import {  MdOutlineAnalytics } from "react-icons/md";
+import { FaRegMoneyBill1 } from "react-icons/fa6";
 import { TbApps } from "react-icons/tb";
 import React from "react"
 import { NavLink } from "react-router-dom";
@@ -28,7 +29,7 @@ export const Navigations: React.FC<iPropsNav> = ({ state, dispatch }) => {
     {
       id: 3,
       title: "Revenue",
-      icon: <MdAddToPhotos />,
+      icon: <FaRegMoneyBill1 />,
       path: "/revenue",
     },
     {
@@ -81,7 +82,6 @@ export const Navigations: React.FC<iPropsNav> = ({ state, dispatch }) => {
         } `}
         onClick={() => {
           dispatch({ type: "TOGGLE_APP", payload: !state?.isToggleApp });
-          // dispatch({ type: "TOGGLE", payload: !state?.isToggle });
         }}
       >
         <div>
